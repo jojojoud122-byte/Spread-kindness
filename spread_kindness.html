@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread Kindness</title>
+<style>
+:root{--pink:#e78eaa;--deep:#9b4968;--cream:#fff8f5;--ink:#493b42;--mint:#eaf4ef}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#fff7f5,#f9e8ee);font-family:Arial,sans-serif;color:var(--ink);line-height:1.6}
+header{padding:48px 20px 38px;text-align:center;background:linear-gradient(135deg,#f4c4d2,#f9e9e5);border-radius:0 0 34px 34px}
+.heart{font-size:35px}
+h1{font-size:clamp(34px,8vw,58px);margin:8px 0;color:#743a55;letter-spacing:2px}
+.tag{font-size:17px;color:#74465a;margin:0}
+main{max-width:850px;margin:26px auto;padding:0 16px}
+section{background:#fffdfc;border:1px solid #f1dce4;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 8px 22px #9d587014}
+h2{color:var(--deep);margin-top:0}
+ul{padding-left:24px}
+.pill{display:inline-block;background:#fbe8ef;color:#874b65;border-radius:30px;padding:5px 12px;margin:4px;font-size:14px}
+.question{padding:14px 0;border-top:1px solid #f1e3e8}
+button{border:0;border-radius:13px;padding:11px 17px;margin:5px;background:var(--pink);color:white;font-size:15px;cursor:pointer}
+button:hover{filter:brightness(.96)}
+.choice{background:#f8edf1;color:#70455a}
+.choice.selected{background:#9b4968;color:white}
+.result{font-weight:bold;color:#38745a;min-height:24px}
+textarea{width:100%;min-height:95px;border:1px solid #e8cbd6;border-radius:13px;padding:12px;font:inherit;resize:vertical}
+footer{text-align:center;padding:24px;color:#86596b}
+.small{font-size:14px;color:#816d76}
+</style>
+</head>
+<body>
+<header>
+<div class="heart">♡</div>
+<h1>SPREAD KINDNESS</h1>
+<p class="tag">Small Acts, Big Differences</p>
+<p>Let's make our school a kinder place!</p>
+</header>
+<main>
+<section>
+<h2>What is kindness?</h2>
+<p>Kindness means being friendly, helpful, and respectful. A small kind action can make someone's day brighter.</p>
+<div><span class="pill">Respect</span><span class="pill">Helping</span><span class="pill">Sharing</span><span class="pill">Positive words</span></div>
+</section>
+<section>
+<h2>Simple ways to spread kindness</h2>
+<ul>
+<li>Say kind words to others.</li>
+<li>Help someone who needs support.</li>
+<li>Include others and invite them to join.</li>
+<li>Listen when someone is speaking.</li>
+<li>Respect everyone's feelings.</li>
+</ul>
+</section>
+<section>
+<h2>Kindness challenge</h2>
+<p class="small">Choose the kindest action in each situation.</p>
+<div class="question"><b>1. Your classmate is sitting alone. What can you do?</b><br>
+<button class="choice" onclick="answer(this,true)">Invite her to join you</button><button class="choice" onclick="answer(this,false)">Ignore her</button><p class="result"></p></div>
+<div class="question"><b>2. Someone makes a mistake. What should you do?</b><br>
+<button class="choice" onclick="answer(this,true)">Be patient and encourage them</button><button class="choice" onclick="answer(this,false)">Laugh at them</button><p class="result"></p></div>
+<div class="question"><b>3. A student needs help with a task. What can you do?</b><br>
+<button class="choice" onclick="answer(this,true)">Offer help</button><button class="choice" onclick="answer(this,false)">Make fun of them</button><p class="result"></p></div>
+</section>
+<section>
+<h2>My Kindness Promise</h2>
+<p>Complete this sentence with one kind action you will try this week:</p>
+<textarea id="promise" placeholder="This week, I will..."></textarea>
+<br><button onclick="makePromise()">Make my promise</button>
+<p id="thanks" class="result" aria-live="polite"></p>
+<p class="small">Your promise stays on this device. This page does not collect names or send answers to anyone.</p>
+</section>
+<section style="text-align:center;background:var(--mint)">
+<h2>Be the reason someone smiles today!</h2>
+<p>Thank you for being part of our kindness initiative.</p>
+<strong>Spread kindness every day ♡</strong>
+</section>
+</main>
+<footer>SPREAD KINDNESS · School Initiative</footer>
+<script>
+function answer(btn,good){
+ const q=btn.closest('.question');
+ q.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');
+ q.querySelector('.result').textContent=good?'Great choice! That is a kind action.':'Try again. Think about how you would like to be treated.';
+}
+function makePromise(){
+ const p=document.getElementById('promise').value.trim();
+ document.getElementById('thanks').textContent=p?'Thank you! Your kindness promise is: “'+p+'”':'Write your promise first, please.';
+}
+</script>
+</body>
+</html>
